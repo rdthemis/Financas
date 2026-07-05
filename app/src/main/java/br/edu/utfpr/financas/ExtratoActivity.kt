@@ -2,7 +2,6 @@ package br.edu.utfpr.financas
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -15,7 +14,9 @@ import br.edu.utfpr.financas.database.DatabaseHandler
 import br.edu.utfpr.financas.databinding.ActivityExtratoBinding
 import br.edu.utfpr.financas.entity.Conta
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 class ExtratoActivity : AppCompatActivity() {
 
@@ -32,6 +33,8 @@ class ExtratoActivity : AppCompatActivity() {
                         banco.excluir(tx.id)
                         Snackbar.make(binding.root, R.string.msg_deletado, Snackbar.LENGTH_SHORT)
                             .show()
+                        delay(1000.milliseconds)
+                            finish()
                     } catch (e: Exception) {
                         showError(e.message ?: "")
                     }

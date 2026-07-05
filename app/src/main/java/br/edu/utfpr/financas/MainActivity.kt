@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import br.edu.utfpr.financas.database.DatabaseHandler
 import br.edu.utfpr.financas.databinding.ActivityMainBinding
+import br.edu.utfpr.financas.entity.Conta
 import br.edu.utfpr.financas.entity.Tipo
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -19,6 +20,8 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+
+    private var registros = mutableListOf<Conta>()
 
     private lateinit var banco: DatabaseHandler
 
@@ -63,7 +66,7 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
 
-            val registros = banco.listarTodos()
+            registros = banco.listarTodos()
 
             if(!registros.isEmpty()) {
                 val totalReceitas = registros
@@ -78,5 +81,10 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this@MainActivity, "Nenhum registro encontrado", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    override fun onDestroy() {
+        registros.clear()
+        super.onDestroy()
     }
 }

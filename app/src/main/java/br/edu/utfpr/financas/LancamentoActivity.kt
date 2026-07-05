@@ -25,6 +25,7 @@ class LancamentoActivity : AppCompatActivity() {
     }
     private lateinit var binding: ActivityLancamentoBinding
     private lateinit var tiposDisponiveis: List<Tipo>
+    private var selecionarTipoLancamento: Tipo = Tipo.RECEITA
     private val displayFormatoData = SimpleDateFormat("dd/MM/yyyy", Locale("pt", "BR"))
     private var selecionaData: Long = pegaDataAtual()
     private lateinit var banco: DatabaseHandler
@@ -71,18 +72,14 @@ class LancamentoActivity : AppCompatActivity() {
                 val tx = banco.pesquisarPorId(id)
                 if (tx == null) {
                     Snackbar.make(binding.root, R.string.error_not_found, Snackbar.LENGTH_LONG).show()
-                    finish(); return@launch
-                }
+                    finish(); return@launch}
                 // Preenche o formulário
                 binding.etValor.setText(String.format(Locale("pt","BR"), "%.2f", tx.valor))
                 binding.etDescricao.setText(tx.descricao)
                 selecionaData = tx.data.toDate().time
                 binding.etData.setText(displayFormatoData.format(tx.data.toDate()))
-                tiposDisponiveis = listOf(Tipo.salveFirebase(tx.tipo.nome))
-                val items = Tipo.displayList()
-                binding.acTipo.setText(items[0], false)
-                if (tx.tipo == Tipo.DESPESA) binding.acTipo.setText(items[0], false)
-                else binding.acTipo.setText(items[0], false)
+                selecionarTipoLancamento = tx.tipo
+                binding.acTipo.setText(tx.tipo.nome, false)
                 binding.btnSalvar.text = getString(R.string.update)
                 binding.btnSalvar.isEnabled = true
             } catch (e: Exception) {
@@ -102,11 +99,11 @@ class LancamentoActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, nomes)
         binding.acTipo.setAdapter(adapter)
 
-        selectedTipo = tiposDisponiveis.last()
-        binding.acTipo.setText(selectedTipo.nome, false)
+        selecionarTipoLancamento = tiposDisponiveis.last()
+        binding.acTipo.setText(selecionarTipoLancamento.nome, false)
 
         binding.acTipo.setOnItemClickListener { _, _, position, _ ->
-            selectedTipo = tiposDisponiveis[position]
+            selecionarTipoLancamento = tiposDisponiveis[position]
         }
     }
 
@@ -116,16 +113,20 @@ class LancamentoActivity : AppCompatActivity() {
             ?.trim()
             .orEmpty()
 
-        val type = binding.acTipo.text.toString()
-
         val conta = Conta(
-            id = "",
+            id = modoEdicao ?: "",
             valor = valorText.toDoubleOrNull(),
-            tipo = selectedTipo,
+            tipo = selecionarTipoLancamento,
             data = Timestamp(Date(selecionaData)),
             descricao = binding.etDescricao.text.toString(),
         )
-        banco.incluir(conta)
+
+        if (modoEdicao == null) {
+            banco.incluir(conta)
+        } else {
+            banco.alterar(conta)
+        }
+        finish()
     }
 
     private fun pegaDataAtual(): Long {

@@ -40,7 +40,7 @@ class ElementoListaAdapterActivity(val context: Context,
     }
 
     override fun getItemId(pos: Int): Long {
-        return registros[pos].id.toLong()
+        return pos.toLong()
     }
 
     override fun getView(
@@ -74,13 +74,6 @@ class ElementoListaAdapterActivity(val context: Context,
 
         btEditarElementoLista.setOnClickListener {
             onClick(registros[pos])
-            val intent = Intent( context, LancamentoActivity::class.java )
-            intent.putExtra( "id", registros[pos].id )
-            intent.putExtra( "tipo", registros[pos].tipo )
-            intent.putExtra( "valor", registros[pos].valor )
-            intent.putExtra( "descricao", registros[pos].descricao )
-            intent.putExtra( "data", registros[pos].data )
-            context.startActivity( intent )
         }
 
         btEditarElementoLista.setOnLongClickListener {

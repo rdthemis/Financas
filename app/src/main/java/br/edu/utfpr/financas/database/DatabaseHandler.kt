@@ -26,7 +26,7 @@ class DatabaseHandler(context: Context) {
     suspend fun incluir(conta: Conta) {
 
         val registro = hashMapOf(
-            TIPO to conta.tipo,
+            TIPO to conta.tipo.nome,
             DESCRICAO to conta.descricao,
             DATA to conta.data,
             VALOR to conta.valor
@@ -41,7 +41,7 @@ class DatabaseHandler(context: Context) {
     suspend fun alterar(conta: Conta) {
 
         val registro = hashMapOf(
-            TIPO to conta.tipo,
+            TIPO to conta.tipo.nome,
             DESCRICAO to conta.descricao,
             DATA to conta.data,
             VALOR to conta.valor
