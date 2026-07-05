@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Financas</string>
+    <string name="nome_app">Finanças</string>
+    <string name="saldo">Saldo Atual</string>
+    <string name="displaySaldo">display saldo</string>
+    <string name="carregando">carregando...</string>
+    <string name="ver_extrato">tela extrato</string>
+    <string name="adicionar">botao adicionar</string>
+    <string name="botao_editar">Botao Editar</string>
+    <string name="data">data</string>
+    <string name="valor">campo valor</string>
+    <string name="salvar">botao salvar</string>
+    <string name="titulo_lancamento">Laçamento</string>
+    <string name="hint_value">informe valor</string>
+    <string name="hint_description">informe descrição</string>
+    <string name="hint_date">informe data do lançamento</string>
+    <string name="hint_category">selecione categoria</string>
+    <string name="hint_tipo_lancamento">selecione tipo lancamento</string>
+    <string name="save">Salvar</string>
+    <string name="pick_date">Selecione a data</string>
+    <string name="error_not_found">Lançamento não encontrado.</string>
+    <string name="update">Atualizar</string>
+    <string name="error_loading">Erro: %1$s</string>
+    <string name="titulo_edicao">Editar Lançamento</string>
+    <string name="deletar">Excluir lançamento?</string>
+    <string name="delete_mensagem">Tem certeza que deseja excluir \"%1$s\"?</string>
+    <string name="msg_deletado">Lançamento excluído.</string>
+    <string name="cancelar">Cancelar</string>
+</resources>

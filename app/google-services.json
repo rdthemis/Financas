@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "58599425301",
+    "project_id": "finance-flow-f0fbd",
+    "storage_bucket": "finance-flow-f0fbd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58599425301:android:5ee541d21a62d19d4b551c",
+        "android_client_info": {
+          "package_name": "br.edu.utfpr.alunos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnzu_PeAEmYRXKTJteItG3o6j7dHrY934"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58599425301:android:a94e957be9eef2404b551c",
+        "android_client_info": {
+          "package_name": "br.edu.utfpr.financas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnzu_PeAEmYRXKTJteItG3o6j7dHrY934"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
