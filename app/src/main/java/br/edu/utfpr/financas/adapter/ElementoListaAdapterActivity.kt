@@ -52,26 +52,22 @@ class ElementoListaAdapterActivity(val context: Context,
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         val v = inflater.inflate(R.layout.activity_elemento_lista, null)
 
-        val tvId: TextView = v.findViewById(R.id.tvId)
         val tvTipo: TextView = v.findViewById(R.id.tvTipo)
         val tvValor: TextView = v.findViewById(R.id.tvValor)
         val tvDescricao: TextView = v.findViewById(R.id.tvDescricao)
         val tvData: TextView = v.findViewById(R.id.tvData)
         val btEditarElementoLista: ImageButton = v.findViewById(R.id.btEditar)
 
-        tvId.text = registros[pos].id
         tvTipo.text = registros[pos].tipo.nome
         tvValor.text = registros[pos].valor.toString()
         tvDescricao.text = registros[pos].descricao
-        tvData.text = registros[pos].data.toString()
+        tvData.text = registros[pos].data.toDate().toString()
 
         if (registros[pos].tipo == Tipo.DESPESA) {
             v.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVermelho))
         } else {
             v.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVerde))
         }
-
-
         btEditarElementoLista.setOnClickListener {
             onClick(registros[pos])
         }
