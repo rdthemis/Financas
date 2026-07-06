@@ -48,6 +48,7 @@ class MainActivity : AppCompatActivity() {
         binding.btAdicionar.setOnClickListener {
             startActivity(Intent(this, LancamentoActivity::class.java))
         }
+
     }
 
     private fun CorBackground(saldo: Double) {
@@ -62,6 +63,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStart() {
+
         super.onStart()
 
         lifecycleScope.launch {

@@ -50,13 +50,12 @@ class ElementoListaAdapterActivity(val context: Context,
     ): View? {
 
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val v = inflater.inflate(R.layout.activity_elemento_lista, null)
+        val viewAdapter = inflater.inflate(R.layout.activity_elemento_lista, null)
 
-        val tvTipo: TextView = v.findViewById(R.id.tvTipo)
-        val tvValor: TextView = v.findViewById(R.id.tvValor)
-        val tvDescricao: TextView = v.findViewById(R.id.tvDescricao)
-        val tvData: TextView = v.findViewById(R.id.tvData)
-        val btEditarElementoLista: ImageButton = v.findViewById(R.id.btEditar)
+        val tvTipo: TextView = viewAdapter.findViewById(R.id.tvTipo)
+        val tvValor: TextView = viewAdapter.findViewById(R.id.tvValor)
+        val tvDescricao: TextView = viewAdapter.findViewById(R.id.tvDescricao)
+        val tvData: TextView = viewAdapter.findViewById(R.id.tvData)
 
         tvTipo.text = registros[pos].tipo.nome
         tvValor.text = registros[pos].valor.toString()
@@ -64,19 +63,20 @@ class ElementoListaAdapterActivity(val context: Context,
         tvData.text = registros[pos].data.toDate().toString()
 
         if (registros[pos].tipo == Tipo.DESPESA) {
-            v.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVermelho))
+            viewAdapter.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVermelho))
         } else {
-            v.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVerde))
+            viewAdapter.setBackgroundColor(ContextCompat.getColor(context, R.color.colorVerde))
         }
-        btEditarElementoLista.setOnClickListener {
+
+        viewAdapter.setOnClickListener{
             onClick(registros[pos])
         }
 
-        btEditarElementoLista.setOnLongClickListener {
+        viewAdapter.setOnLongClickListener {
             onLongClick(registros[pos])
             true
         }
 
-        return v
+        return viewAdapter
     }
 }

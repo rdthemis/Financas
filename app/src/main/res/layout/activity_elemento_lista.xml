@@ -5,9 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:autofillHints="Click para editar lançamento - Click e segure para excluir lançamento"
     android:background="?android:attr/colorBackground"
     tools:context=".adapter.ElementoListaAdapterActivity">
-
 
 
     <TextView
@@ -47,16 +47,5 @@
         android:textSize="18sp"
         app:layout_constraintStart_toEndOf="@+id/tvValor"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageButton
-        android:id="@+id/btEditar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="32dp"
-        android:contentDescription="@string/botao_editar"
-        app:layout_constraintBottom_toBottomOf="@+id/tvDescricao"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tvTipo"
-        app:srcCompat="@android:drawable/ic_menu_edit" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -15,6 +15,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.Timestamp
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -26,7 +27,9 @@ class LancamentoActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLancamentoBinding
     private lateinit var tiposDisponiveis: List<Tipo>
     private var selecionarTipoLancamento: Tipo = Tipo.RECEITA
-    private val displayFormatoData = SimpleDateFormat("dd/MM/yyyy", Locale("pt", "BR"))
+    private val displayFormatoData = SimpleDateFormat("dd/MM/yyyy", Locale("pt", "BR")).apply {
+        timeZone = TimeZone.getTimeZone("UTC")
+    }
     private var selecionaData: Long = pegaDataAtual()
     private lateinit var banco: DatabaseHandler
     private var modoEdicao: String? = null
@@ -77,7 +80,7 @@ class LancamentoActivity : AppCompatActivity() {
                 binding.etValor.setText(String.format(Locale("pt","BR"), "%.2f", tx.valor))
                 binding.etDescricao.setText(tx.descricao)
                 selecionaData = tx.data.toDate().time
-                binding.etData.setText(displayFormatoData.format(tx.data.toDate()))
+                binding.etData.setText(displayFormatoData.format(tx.data.toDate().time))
                 selecionarTipoLancamento = tx.tipo
                 binding.acTipo.setText(tx.tipo.nome, false)
                 binding.btnSalvar.text = getString(R.string.update)
@@ -117,7 +120,7 @@ class LancamentoActivity : AppCompatActivity() {
             id = modoEdicao ?: "",
             valor = valorText.toDoubleOrNull(),
             tipo = selecionarTipoLancamento,
-            data = Timestamp(Date(selecionaData)),
+            data = Timestamp(Date(pegaDataAtual())),
             descricao = binding.etDescricao.text.toString(),
         )
 
@@ -130,11 +133,11 @@ class LancamentoActivity : AppCompatActivity() {
     }
 
     private fun pegaDataAtual(): Long {
-        val cal = java.util.Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
-        cal.set(java.util.Calendar.MINUTE, 0)
-        cal.set(java.util.Calendar.SECOND, 0)
-        cal.set(java.util.Calendar.MILLISECOND, 0)
+        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        cal.set(Calendar.HOUR_OF_DAY, 0)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
         return cal.timeInMillis
     }
 
